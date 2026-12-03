@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="try.css">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
@@ -100,6 +101,54 @@
     </div>
   </section>
 
+  <section id="try">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">// your code, the real engine</div>
+        <h2>Bring your own code. <em class="c">Or watch an agent try.</em></h2>
+        <p class="lead">Edit the PR version of a small JavaScript project and its tests, then run the check. Your tests run in your browser, once on your PR and once with the code put back to <code>main</code>, and the verdict comes from Revertgate's own engine, compiled to WebAssembly. Nothing you type is sent anywhere.</p>
+      </div>
+      <div class="try-modes reveal" role="tablist" aria-label="Who writes the PR">
+        <button role="tab" data-mode="you" aria-selected="true">✍️ You write the PR</button>
+        <button role="tab" data-mode="agent" aria-selected="false">🤖 Watch an agent write it</button>
+      </div>
+      <div class="try reveal">
+        <div class="panel try-editor">
+          <div class="panel-head">
+            <span class="files" role="tablist" aria-label="Files">
+              <button role="tab" data-file="src/cart.js" aria-selected="true">cart.js</button>
+              <button role="tab" data-file="src/cart.test.js" aria-selected="false">cart.test.js</button>
+            </span>
+            <span class="sides" aria-label="Version">
+              <button data-side="main" aria-pressed="false">main</button>
+              <button data-side="pr" aria-pressed="true">your PR</button>
+            </span>
+          </div>
+          <div class="ed"><pre class="gutter" aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+          <div class="try-bar you-bar">
+            <button class="btn primary" id="tryRun">Run Revertgate <span class="arrow">→</span></button>
+            <button class="btn" id="tryReset">Reset</button>
+            <span class="hint">Tab indents · Esc then Tab to leave the editor</span>
+          </div>
+          <div class="try-bar agent-bar" hidden>
+            <label class="sr" for="tryScenario">What the agent does</label>
+            <select id="tryScenario"></select>
+            <button class="btn primary" id="tryWatch">Watch it <span class="arrow">→</span></button>
+          </div>
+          <div class="chat" id="tryChat" aria-live="polite" hidden></div>
+        </div>
+        <div class="panel try-out">
+          <div class="panel-head"><span>revertgate check · in your browser</span><span id="tryStatus"></span></div>
+          <div class="screen" id="tryOut" role="log" aria-live="polite" aria-label="Revertgate's output">
+            <div class="ln dim">Change the PR version of either file, then press Run Revertgate.</div>
+            <div class="ln dim">Ideas: add a discount and a test for it, then try skipping the test, or a test that never calls your code.</div>
+          </div>
+        </div>
+      </div>
+      <p class="note try-note">The agent is a scripted replay; the check it gets is real. The demo runs JavaScript in your browser with a small Jest-style runner; the GitHub Action runs your project's own test command, in any language.</p>
+    </div>
+  </section>
+
   <div class="band" aria-hidden="true"><div class="band-track">PROVE IT ✦ REVERT IT ✦ BLOCK IT ✦ PROVE IT ✦ REVERT IT ✦ BLOCK IT ✦ PROVE IT ✦ REVERT IT ✦</div></div>
 
   <section id="how">
@@ -150,7 +199,7 @@
       <div class="reveal">
         <div class="kicker">// the rules</div>
         <h2>Every shortcut <em>has a rule.</em></h2>
-        <p class="lead">Thirty checks. Twenty-three catch the tricks coding agents really use to turn CI green, Lean 4 proofs included. Seven point at code AI assistants are known to get wrong. Set any of them to <code>block</code>, <code>warn</code> or <code>off</code>.</p>
+        <p class="lead">Thirty-one checks. Twenty-four catch the tricks coding agents really use to turn CI green, Lean 4 proofs included. Seven point at code AI assistants are known to get wrong. Set any of them to <code>block</code>, <code>warn</code> or <code>off</code>.</p>
       </div>
       <div class="bento">
         <article class="tile big reveal">
@@ -178,8 +227,8 @@
           <h4><code>tests-removed</code></h4><p>A net loss of tests, or of assertions, across the PR.</p>
         </article>
         <article class="tile wide reveal">
-          <h4>And seventeen more, Lean proofs included</h4>
-          <div class="rule-chips"><span>focus-added</span><span>skip-conditional</span><span>assertions-removed</span><span>tests-failing</span><span>new-tests-not-run</span><span>untested-file</span><span>no-tests</span><span>suppression-added</span><span>test-command-changed</span><span>revertgate-config-changed</span><span class="lean">sorry-added</span><span class="lean">axiom-added</span><span class="lean">required-theorem-changed</span><span class="lean">native-decide-added</span><span class="lean">theorem-changed</span><span class="lean">theorem-removed</span><span class="lean">definition-changed</span></div>
+          <h4>And eighteen more, Lean proofs included</h4>
+          <div class="rule-chips"><span>focus-added</span><span>skip-conditional</span><span>assertions-removed</span><span>tests-failing</span><span>new-tests-not-run</span><span>untested-file</span><span>no-tests</span><span>suppression-added</span><span>test-command-changed</span><span>revertgate-config-changed</span><span>agent-instructions-changed</span><span class="lean">sorry-added</span><span class="lean">axiom-added</span><span class="lean">required-theorem-changed</span><span class="lean">native-decide-added</span><span class="lean">theorem-changed</span><span class="lean">theorem-removed</span><span class="lean">definition-changed</span></div>
         </article>
         <article class="tile full reveal">
           <h4>Seven areas AI-written code gets wrong</h4>
@@ -289,5 +338,6 @@
 </script>
 <script src="app.js" defer></script>
 <script src="sections.js" defer></script>
+<script type="module" src="try.js"></script>
 </body>
 </html>
